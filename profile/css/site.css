@@ -455,3 +455,6 @@ html,body{overflow-x:hidden}
   .hx:hover .hx__t{opacity:0}
   .hx:active .hx__t,.hx:focus .hx__t{opacity:1;transform:translate(-50%,6px)}
 }
+
+/* phone honeycomb: text labels */
+.hx__i b.hx__txt{font:800 calc(var(--w) * .19)/1.02 var(--sans);font-stretch:75%;letter-spacing:.01em;text-align:center;color:var(--c);padding:0 12%;word-break:normal;overflow-wrap:anywhere}

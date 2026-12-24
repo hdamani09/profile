@@ -145,6 +145,9 @@ function layoutHex() {
 }
 
 // narrow screens: one connected lattice, each section fills whole rows (a colour band); names shown as a legend
+const SHORT = { 'JavaScript': 'JS', 'Hadoop · HDFS': 'HDFS', 'Databricks': 'DBRX', 'Step Functions': 'STEP FN', 'SageMaker': 'SAGE MAKER', 'QuickSight': 'QUICK SIGHT',
+  'Azure DevOps': 'AZ DEVOPS', 'Data Factory': 'DATA FACTORY', 'Function App': 'FUNC APP', 'Container Registry': 'ACR', 'LangChain': 'LANG CHAIN', 'LangGraph': 'LANG GRAPH',
+  'Kubernetes': 'K8S', 'Terraform': 'TERRA FORM', 'Prometheus': 'PROM', 'MongoDB': 'MONGO', 'Airflow': 'AIR FLOW', 'Redshift': 'RED SHIFT' };
 function layoutHexBands(grid, HEX, Wc) {
   const C = Wc < 420 ? 6 : 8, g = 5, w = (Wc - g * C) / (C + .5), h = w * 1.1547, dx = w + g, dy = h * .75 + g;
   let row0 = 0, html = '';
@@ -152,7 +155,7 @@ function layoutHexBands(grid, HEX, Wc) {
     const rows = Math.ceil(sec.t.length / C);
     for (let k = 0; k < rows * C; k++) {
       const r = row0 + Math.floor(k / C), c = k % C, x = c * dx + (r % 2) * dx / 2, y = r * dy, it = sec.t[k];
-      html += it ? `<div class="hx" data-s="${si}" style="--c:${sec.c};left:${x}px;top:${y}px" tabindex="0"><div class="hx__b"><div class="hx__i">${it[1] ? `<img src="assets/logos/${it[1]}.svg" alt="" loading="lazy">` : `<b>${it[2]}</b>`}</div></div><span class="hx__t">${it[0]}</span></div>`
+      html += it ? `<div class="hx" data-s="${si}" style="--c:${sec.c};left:${x}px;top:${y}px" tabindex="0"><div class="hx__b"><div class="hx__i"><b class="hx__txt">${(SHORT[it[0]] || it[0]).toUpperCase()}</b></div></div><span class="hx__t">${it[0]}</span></div>`
                  : `<div class="hx hx--fill" data-s="${si}" style="--c:${sec.c};left:${x}px;top:${y}px"><div class="hx__b"><div class="hx__i"></div></div></div>`;
     }
     row0 += rows;
