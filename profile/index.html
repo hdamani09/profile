@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="gated">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,11 +12,13 @@
 :root{color-scheme:dark;--ink:#f6f3ff;--mute:#d2cbf3;--pink:#ff5c8a;--sun:#ffc145;--teal:#3ee0c8;--orange:#ff8a4c;--violet:#b48cff;--line:rgba(255,255,255,.14);--night:#24124a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:84px;background:#140c3c}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:84px;background:#140c3c}
 body{margin:0;background:#140c3c;color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.f{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
 h1{font-size:clamp(46px,7.4vw,84px)}
-h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:18px;max-width:18ch}
+h2{font-size:clamp(30px,4.6vw,52px);margin-bottom:18px;max-width:18ch}
+h1,h2,h3{overflow-wrap:break-word}
+@supports not (overflow-x:clip){html,body{overflow-x:hidden}}
 h3{font-size:22px;margin-bottom:6px}
 p{margin:0 0 14px;max-width:64ch}
 a{color:inherit}
@@ -69,7 +71,8 @@ li::marker{color:var(--sun)}
 .dots button::after{content:"";width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.35);transition:width .3s,background .3s}
 .dots button[aria-current=true]::after{width:26px;border-radius:6px;background:var(--k)}
 .cl .tx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;padding:8px 8px 6px}
-@media(max-width:760px){.cl .tx{grid-template-columns:minmax(0,1fr)}.cl{flex-basis:92%}}
+@media(max-width:760px){.cl .tx{grid-template-columns:minmax(0,1fr)}.cl{flex-basis:100%;padding:12px}}
+@media(max-width:640px){.ctl{flex-wrap:wrap;gap:10px;padding:4px 14px 24px}.ctl .yr{width:100%}.ctk{flex-basis:100%}.ctk i{font-size:11.5px}}
 .cap h3{font-size:clamp(22px,2.4vw,30px);margin:6px 0 10px}
 .cap .sh:empty,.cap .sp:empty{display:none}
 .cap p{color:var(--mute);font-size:16px}
@@ -126,7 +129,7 @@ li::marker{color:var(--sun)}
 #traj{position:absolute;left:0;right:0;bottom:-2px;height:3px}
 #prog{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--pink));position:relative}
 #prog::after{content:"";position:absolute;right:-6px;top:-4px;width:11px;height:11px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 5px rgba(255,92,138,.25)}
-@media(max-width:700px){#nav .scroll{order:3;flex-basis:100%}}
+@media(max-width:700px){#nav .scroll{order:3;flex-basis:100%;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:28px}#nav .scroll a{padding:10px 10px;font-size:14px}}
 @media(max-width:480px){.navb{padding:0 12px}.sndT.navb span{display:none}.brand{font-size:20px}}
 
 /* bands */
@@ -279,7 +282,6 @@ li::marker{color:var(--sun)}
 .ach li span{font-size:13px;color:var(--mute)}
 .logf{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;font-weight:700}
 .logf button{font:800 14px Nunito,sans-serif;border:0;border-radius:999px;min-height:44px;padding:0 16px;background:rgba(255,255,255,.12);color:var(--ink);cursor:pointer}
-.foot{position:absolute;left:0;right:0;bottom:14px;z-index:3;text-align:center;font-size:13px;color:#ffe2c4;padding:0 16px}
 
 /* guided journey control */
 #tour{position:fixed;left:16px;bottom:18px;z-index:12;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 16px;border-radius:999px;background:#fff;color:var(--night);box-shadow:0 14px 34px rgba(10,5,40,.4);font-weight:800;font-size:14px}
@@ -289,6 +291,18 @@ li::marker{color:var(--sun)}
 #tour button{font:800 14px Nunito,sans-serif;border:0;border-radius:999px;min-height:44px;padding:0 16px;background:var(--night);color:#fff;cursor:pointer}
 #tour #tourNext{background:rgba(36,18,74,.1);color:var(--night)}
 /* toast */
+#gate{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 38%,#3b1f7e,#140c3c 72%);transition:opacity .8s,visibility .8s}
+#gate.off{opacity:0;visibility:hidden}
+#gate .gcard{text-align:center;max-width:520px;animation:gin .7s .1s both}
+@keyframes gin{from{opacity:0;transform:translateY(14px)}}
+#gate h2{max-width:none;font-size:clamp(40px,9vw,68px);margin:6px 0 12px}
+#gate .gk{margin:0;font-weight:800;color:var(--sun);letter-spacing:.04em}
+#gate .gp{margin:0 auto 26px;color:var(--mute);max-width:40ch}
+#gate .gorb{width:110px;height:110px;margin-bottom:6px}
+#gate .gsat{transform-origin:60px 60px;animation:gspin 6s linear infinite}
+@keyframes gspin{to{transform:rotate(360deg)}}
+#gate .gq{display:block;margin:16px auto 0;background:none;border:0;color:var(--mute);font:700 15px Nunito,sans-serif;min-height:44px;padding:0 12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+html.gated,html.gated body{overflow:hidden}
 #toast{position:fixed;left:50%;bottom:22px;z-index:12;transform:translate(-50%,calc(100% + 60px));visibility:hidden;transition:transform .45s cubic-bezier(.2,1.4,.4,1);display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:22px;background:#fff;color:var(--night);box-shadow:0 18px 40px rgba(10,5,40,.45);width:max-content;max-width:calc(100vw - 32px)}
 #toast.show{transform:translate(-50%,0);visibility:visible;transition-delay:0s}
 #toast:not(.show){transition:transform .45s,visibility 0s .45s}
@@ -299,6 +313,17 @@ li::marker{color:var(--sun)}
 </style>
 </head>
 <body>
+<noscript><style>#gate{display:none}html.gated,html.gated body{overflow:visible}</style></noscript>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateH">
+  <div class="gcard">
+    <svg class="gorb" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="30" fill="#ff8a4c"/><circle cx="52" cy="52" r="26" fill="#ffb347"/><ellipse cx="60" cy="60" rx="54" ry="16" fill="none" stroke="#ffd27a" stroke-width="4" transform="rotate(-18 60 60)" opacity=".8"/><g class="gsat"><circle cx="60" cy="8" r="7" fill="#3ee0c8"/></g></svg>
+    <p class="gk">An interactive journey</p>
+    <h2 id="gateH">Harshit Damani</h2>
+    <p class="gp">Data &amp; AI Engineering, from a Varanasi classroom to BCG and InvestingChannel. Best with sound.</p>
+    <button type="button" class="btn" id="gateGo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>&nbsp; Enter with sound</button>
+    <button type="button" class="gq" id="gateQuiet">Continue without sound</button>
+  </div>
+</div>
 <header id="nav">
   <a class="brand" href="#top"><i></i>Harshit</a>
   <nav class="scroll" aria-label="Sections">
@@ -506,7 +531,6 @@ li::marker{color:var(--sun)}
       </g>
     </g>
   </svg>
-  <p class="foot">An interactive profile. Every planet, rocket and probe here is drawn in code.</p>
 </section>
 </main>
 
@@ -567,6 +591,7 @@ const ORD=[0,2,1,3,4];MIS.splice(0,MIS.length,...ORD.map(i=>MIS[i]));
 /* ---------- state ---------- */
 let S={snd:true};
 try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(d&&typeof d==='object')Object.assign(S,d)}catch(e){}
+S.snd=true;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>S);
 
@@ -816,7 +841,7 @@ function wheel(x,y,r){let s=`<path d="M${x-44} 282L${x} ${y}L${x+44} 282" stroke
   return s+`</g></g><circle cx="${x}" cy="${y}" r="7" fill="#f6f3ff"/>`}
 function frauenkirche(x){const c='#c9785a',d='#5fb39b';return `<rect x="${x-70}" y="196" width="140" height="86" fill="${c}"/><path d="M${x-70} 196L${x} 162L${x+70} 196Z" fill="#8a3a3a"/>${[-1,1].map(s=>{const tx=x+s*48;return `<rect x="${tx-18}" y="110" width="36" height="172" fill="${c}"/><rect x="${tx+4}" y="110" width="14" height="172" fill="#000" opacity=".14"/><path d="M${tx-18} 110Q${tx-22} 80 ${tx} 70Q${tx+22} 80 ${tx+18} 110Z" fill="${d}"/><rect x="${tx-2}" y="56" width="4" height="16" fill="${d}"/><rect x="${tx-6}" y="150" width="12" height="20" rx="6" fill="#3b1a50" opacity=".5"/>`}).join('')}<rect x="${x-10}" y="236" width="20" height="46" rx="10" fill="#3b1a50" opacity=".5"/>`}
 function bengaluru(x){const c='#efe2c8';return `<rect x="${x-110}" y="214" width="220" height="68" fill="${c}"/><rect x="${x+30}" y="214" width="80" height="68" fill="#000" opacity=".1"/><rect x="${x-40}" y="180" width="80" height="34" fill="${c}"/><path d="M${x-30} 180A30 34 0 0 1 ${x+30} 180Z" fill="#e8c58a"/><rect x="${x-2}" y="132" width="4" height="16" fill="#ff8a4c"/>${[-90,-66,-42,42,66,90].map(dx=>`<rect x="${x+dx-5}" y="226" width="10" height="44" rx="2" fill="#c9b48a"/>`).join('')}<rect x="${x-118}" y="208" width="236" height="8" fill="#d8c8a8"/>`}
-function deskL(x,w=100){return `<rect x="${x-w/2}" y="238" width="${w}" height="8" rx="3" fill="#8a6a4a"/><rect x="${x-w/2+6}" y="246" width="6" height="36" fill="#6a4a3a"/><rect x="${x+w/2-12}" y="246" width="6" height="36" fill="#6a4a3a"/>`}
+function deskL(x,w=100,y=238){return `<rect x="${x-w/2}" y="${y}" width="${w}" height="8" rx="3" fill="#8a6a4a"/><rect x="${x-w/2+6}" y="${y+8}" width="6" height="${274-y}" fill="#6a4a3a"/><rect x="${x+w/2-12}" y="${y+8}" width="6" height="${274-y}" fill="#6a4a3a"/>`}
 function laptop(x,y){return `<path d="M${x-22} ${y}L${x-18} ${y-28}H${x+18}L${x+22} ${y}Z" fill="#2d2470"/><path d="M${x-16} ${y-3}L${x-14} ${y-25}H${x+14}L${x+16} ${y-3}Z" fill="#5ab0ff"/><rect x="${x-28}" y="${y}" width="56" height="5" rx="2" fill="#d2cbf3"/>`}
 function laptopSide(x,y){return `<rect x="${x-16}" y="${y-3}" width="30" height="4" rx="1.5" fill="#d2cbf3"/><path d="M${x+11} ${y-2}L${x+20} ${y-28}L${x+24} ${y-27}L${x+15} ${y-1}Z" fill="#2d2470"/><path d="M${x+12} ${y-4}L${x+20} ${y-26}" stroke="#5ab0ff" stroke-width="2" stroke-linecap="round"/>`}
 function btnC(x){return `<rect x="${x-20}" y="232" width="40" height="50" rx="6" fill="#5a4a8f"/><rect x="${x+4}" y="232" width="16" height="50" rx="6" fill="#000" opacity=".15"/><ellipse cx="${x}" cy="232" rx="14" ry="5" fill="#3b2d6b"/><ellipse cx="${x}" cy="228" rx="11" ry="6" fill="#ff5c8a"/>`}
@@ -1234,8 +1259,8 @@ ioMq.observe(view);
     callWin(20,'India team',['#ff8a4c','#ffc145','#3ee0c8'],0)+callWin(420,'US team',['#5ab0ff','#b48cff','#ff5c8a'],1)+
     flow('M332 206C300 150 200 190 120 164','#ffc145',2.2,2)+flow('M120 168C210 200 296 176 336 212','#3ee0c8',2.6,1)+
     flow('M352 206C390 150 450 190 520 164','#5ab0ff',2.2,2)+flow('M520 168C452 200 394 176 356 212','#ff5c8a',2.6,1)+
-    deskL(350,150)+laptopSide(300,238)+chair(260,1)+
-    `<rect x="402" y="222" width="12" height="16" rx="3" fill="#f6f3ff"/><path d="M414 226q7 0 7 5t-7 5" fill="none" stroke="#f6f3ff" stroke-width="2.5"/><path d="M405 218q2-6 0-10M410 218q2-6 0-10" stroke="#f6f3ff" stroke-width="1.6" fill="none" opacity=".6"/>`+
+    deskL(350,150,250)+laptopSide(300,250)+chair(260,1)+
+    `<g transform="translate(0 12)"><rect x="402" y="222" width="12" height="16" rx="3" fill="#f6f3ff"/><path d="M414 226q7 0 7 5t-7 5" fill="none" stroke="#f6f3ff" stroke-width="2.5"/><path d="M405 218q2-6 0-10M410 218q2-6 0-10" stroke="#f6f3ff" stroke-width="1.6" fill="none" opacity=".6"/></g>`+
     `<rect x="440" y="246" width="22" height="36" rx="5" fill="#3ee0c8"/><path d="M451 246q-18-30 0-46q18 16 0 46" fill="#7af0a0"/><path d="M452 222l10-12" stroke="#2bb5b8" stroke-width="2"/>`+
     `<path d="M150 282V200" stroke="#d2cbf3" stroke-width="4"/><path d="M150 200l26-16" stroke="#d2cbf3" stroke-width="4"/><path d="M168 176h26l-6 14h-14z" fill="#ffc145"/><circle cx="181" cy="196" r="20" fill="#ffd27a" opacity=".18"/>`;
 }
@@ -1406,7 +1431,7 @@ sndBtns.forEach(b=>b.addEventListener('click',sndToggle));
 // browsers allow audio only after a first click, tap or key press: start it then if the preference is on
 // keep trying on each tap, click or key press until the browser actually lets audio run (touch scrolls don't count)
 const GEST=['pointerdown','pointerup','touchend','click','keydown'];
-const firstGesture=e=>{if(e.target.closest&&e.target.closest('.sndT'))return;if(S.snd!==false){try{AU.start()}catch(err){}sndUI()}if(AU.running||S.snd===false)GEST.forEach(n=>removeEventListener(n,firstGesture,true))};
+const firstGesture=e=>{if(e.target.closest&&e.target.closest('.sndT,#gate'))return;if(S.snd!==false){try{AU.start()}catch(err){}sndUI()}if(AU.running||S.snd===false)GEST.forEach(n=>removeEventListener(n,firstGesture,true))};
 GEST.forEach(n=>addEventListener(n,firstGesture,true));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&AU.on){AU.stop();AU._resume=true}else if(!document.hidden&&AU._resume){AU._resume=false;AU.start()}});
 
@@ -1490,7 +1515,7 @@ const navLinks=$$('#nav .scroll a');
 function onScroll(){
   const h=document.documentElement,max=h.scrollHeight-innerHeight;$('#prog').style.width=(max>0?scrollY/max*100:0)+'%';
   let cur='';for(const a of navLinks){const s=$(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<innerHeight*.45)cur=a.getAttribute('href')}
-  navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===cur));
+  navLinks.forEach(a=>{const on=a.getAttribute('href')===cur;if(on&&!a.classList.contains('on')){const sc=a.parentElement;if(sc.scrollWidth>sc.clientWidth+2)sc.scrollTo({left:a.offsetLeft-sc.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}a.classList.toggle('on',on)});
   AU.mood(({'#launch':.3,'#accenture':.45,'#bcg':.7,'#now':.55,'#stack':.85,'#contact':.4})[cur]??.18);
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
@@ -1554,9 +1579,22 @@ function loop(t){
   framePage(dt);
   requestAnimationFrame(loop);
 }
+/* ---------- welcome gate: browsers only allow sound after a tap, so the first tap is "Enter" ---------- */
+function gateInit(){
+  const gt=$('#gate');if(!gt)return;
+  let done=false;
+  const open=sound=>{if(done)return;done=true;
+    S.snd=sound;if(sound){try{AU.start()}catch(e){}}else{try{AU.stop()}catch(e){}}
+    sndUI();gt.classList.add('off');document.documentElement.classList.remove('gated');setTimeout(()=>gt.remove(),900)};
+  $('#gateGo').addEventListener('click',()=>open(true));
+  $('#gateQuiet').addEventListener('click',()=>open(false));
+  gt.addEventListener('keydown',e=>{if(e.key==='Escape')open(true)});
+  try{AU.start()}catch(e){}
+  setTimeout(()=>{if(AU.running)open(true);else{gt.classList.add('show');$('#gateGo').focus({preventScroll:true})}},450);
+}
 function boot(d){
-  if(d&&typeof d==='object'&&'snd' in d)S.snd=d.snd;
-  sndUI();reelInit();eduStart(0,false);
+  S.snd=true;
+  sndUI();reelInit();eduStart(0,false);gateInit();
   requestAnimationFrame(loop);
 }
 const hot=window.claude?.hot;
