@@ -20,9 +20,9 @@ export function soundtrack() {
     bus = C.createGain(); bus.gain.value = .9; bus.connect(lp); lp.connect(master); lp.connect(rev);
     // vinyl crackle: sparse filtered clicks over a faint hiss
     const n = C.sampleRate * 3, nb = C.createBuffer(1, n, C.sampleRate), d = nb.getChannelData(0);
-    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * .015 + (Math.random() < .0006 ? (Math.random() * 2 - 1) * .6 : 0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * .004 + (Math.random() < .00025 ? (Math.random() * 2 - 1) * .35 : 0);
     crackle = C.createBufferSource(); crackle.buffer = nb; crackle.loop = true;
-    const hp = C.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1200; const cg = C.createGain(); cg.gain.value = .22;
+    const hp = C.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1200; const cg = C.createGain(); cg.gain.value = .09;
     crackle.connect(hp); hp.connect(cg); cg.connect(master); crackle.start();
   }
   const env = (g, t, a, peak, d, sus, rel, len) => { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(Math.max(.0001, peak * sus), t + a + d); g.gain.setValueAtTime(Math.max(.0001, peak * sus), t + len); g.gain.exponentialRampToValueAtTime(.0001, t + len + rel) };
@@ -45,7 +45,7 @@ export function soundtrack() {
     const bn = BASS[bar][s / 4]; if (s % 4 === 0 && bn) bass(bn, tt, S16 * 3.2);
     if (s === 0 || s === 7 || (s === 10 && Math.random() < .4)) kick(tt);
     if (s === 4 || s === 12) noise(tt, .22, 1800, .09, 'bandpass');
-    if (s % 2 === 0) noise(tt, .05, 7000, s % 4 ? .025 : .04);
+    if (s % 2 === 0) noise(tt, .05, 7000, s % 4 ? .014 : .024);
     if (Math.random() < .09 && s % 2 === 0) { const m = MEL[Math.floor(Math.random() * MEL.length)]; ep(m, tt, S16 * 3, .03) }
     step++;
   }
@@ -58,5 +58,7 @@ export function soundtrack() {
   function stop() { if (!C || !on) return; on = false; master.gain.setTargetAtTime(0, C.currentTime, .35); setTimeout(() => { if (!on) clearInterval(timer) }, 1500) }
   // scroll depth opens the filter a little: the track gets brighter further down the page
   function depth(k) { warmth = k; if (C) lp.frequency.setTargetAtTime(1700 + k * 2600, C.currentTime, .4) }
-  return { start, stop, depth, get on() { return on } };
+  // true when the browser already lets this page play audio without a click
+  function allowed() { try { if (!C) init(); return C.state === 'running' } catch (e) { return false } }
+  return { start, stop, depth, allowed, get on() { return on } };
 }

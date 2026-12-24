@@ -376,6 +376,7 @@ function chrome() {
 /* ------------------------------------------------------------------ background track: starts on the first interaction (browsers require one) */
 function sound() {
   const SND = soundtrack(), btn = $('#snd'); let pref = localStorage.getItem('snd') !== 'off';
+  btn.classList.toggle('on', pref);
   const ui = () => { btn.classList.toggle('on', SND.on); btn.setAttribute('aria-pressed', SND.on) };
   const first = e => { if (e.target.closest && e.target.closest('#snd')) return; if (pref && !SND.on) { SND.start(); ui() } ['pointerdown', 'keydown', 'touchstart'].forEach(t => removeEventListener(t, first, true)) };
   ['pointerdown', 'keydown', 'touchstart'].forEach(t => addEventListener(t, first, true));
@@ -384,6 +385,7 @@ function sound() {
   lenis ? lenis.on('scroll', depth) : addEventListener('scroll', depth, { passive: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden && SND.on) { SND.stop(); sound._resume = true } else if (!document.hidden && sound._resume) { sound._resume = false; SND.start(); ui() } });
   window.__snd = SND;
+  return { SND, ui, pref: () => pref, set: v => { pref = v; localStorage.setItem('snd', v ? 'on' : 'off') } };
 }
 
 /* ------------------------------------------------------------------ boot: loader, then the photo scans into its digital twin */
@@ -397,20 +399,28 @@ function makeTwin() {
   hero.addEventListener('pointerleave', () => TW.lens(.5, .5, false));
   window.__twin = TW;
 }
-function boot() {
+function boot(S) {
   const ld = $('#loader'), n = $('#ldN'), bar = $('#ldBar');
   const o = { v: 0 }; lenis?.stop(); scrollTo(0, 0);
   const minT = gsap.to(o, { v: 100, duration: 1.5, ease: 'power2.inOut', onUpdate: () => { n.textContent = Math.round(o.v); bar.style.width = o.v + '%' } });
-  Promise.all([TW ? TW.ready : 1, document.fonts?.ready, new Promise(r => minT.eventCallback('onComplete', r))]).then(() => {
+  const reveal = () => {
     gsap.timeline()
       .to(ld, { yPercent: -100, duration: .9, ease: 'power4.inOut', onComplete: () => { ld.remove(); lenis?.start() } })
       .from('#frame', { scale: 1.08, duration: 1.6, ease: 'power3.out' }, .3)
       .from('.hero__intro > *', { y: 40, opacity: 0, duration: 1, stagger: .09, ease: 'power3.out' }, .55)
       .from('.hero__badges, .hero__scroll', { opacity: 0, duration: 1 }, 1.1)
       .add(() => TW?.enable(), 1.2);
+  };
+  Promise.all([TW ? TW.ready : 1, document.fonts?.ready, new Promise(r => minT.eventCallback('onComplete', r))]).then(() => {
+    // sound is on by default: play straight away if the browser allows it, otherwise one click to enter with sound
+    if (!S.pref()) return reveal();
+    if (S.SND.allowed()) { S.SND.start(); S.ui(); return reveal() }
+    ld.classList.add('gate'); $('#ldGo').focus({ preventScroll: true });
+    $('#ldGo').onclick = () => { S.SND.start(); S.ui(); reveal() };
+    $('#ldMute').onclick = () => { S.set(false); S.ui(); reveal() };
   });
 }
 
 splitWords(); renderJourney(); renderReel(); renderStack(); renderSkyline(); layoutHex(); addEventListener('resize', () => { clearTimeout(layoutHex._t); layoutHex._t = setTimeout(layoutHex, 200) });
-wireDelivery(); chrome(); makeTwin(); motion(); flowCanvas(); boot(); sound();
+wireDelivery(); chrome(); makeTwin(); motion(); flowCanvas(); boot(sound());
 window.__v4 = { openDelivery, JOURNEY };
