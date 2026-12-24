@@ -378,8 +378,8 @@ function sound() {
   const SND = soundtrack(), btn = $('#snd'); let pref = localStorage.getItem('snd') !== 'off';
   btn.classList.toggle('on', pref);
   const ui = () => { btn.classList.toggle('on', SND.on); btn.setAttribute('aria-pressed', SND.on) };
-  const first = e => { if (e.target.closest && e.target.closest('#snd')) return; if (pref && !SND.on) { SND.start(); ui() } ['pointerdown', 'keydown', 'touchstart'].forEach(t => removeEventListener(t, first, true)) };
-  ['pointerdown', 'keydown', 'touchstart'].forEach(t => addEventListener(t, first, true));
+  const first = e => { if (e.target.closest && e.target.closest('#snd')) return; if (pref && !SND.on) { SND.start(); ui() } EV.forEach(t => removeEventListener(t, first, true)) };
+  const EV = ['pointerdown', 'pointerup', 'keydown', 'touchend', 'click']; EV.forEach(t => addEventListener(t, first, true));
   btn.addEventListener('click', () => { if (SND.on) { SND.stop(); pref = false } else { SND.start(); pref = true } localStorage.setItem('snd', pref ? 'on' : 'off'); ui() });
   const depth = () => SND.depth(clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight), 0, 1));
   lenis ? lenis.on('scroll', depth) : addEventListener('scroll', depth, { passive: true });
@@ -413,11 +413,8 @@ function boot(S) {
   };
   Promise.all([TW ? TW.ready : 1, document.fonts?.ready, new Promise(r => minT.eventCallback('onComplete', r))]).then(() => {
     // sound is on by default: play straight away if the browser allows it, otherwise one click to enter with sound
-    if (!S.pref()) return reveal();
-    if (S.SND.allowed()) { S.SND.start(); S.ui(); return reveal() }
-    ld.classList.add('gate'); $('#ldGo').focus({ preventScroll: true });
-    $('#ldGo').onclick = () => { S.SND.start(); S.ui(); reveal() };
-    $('#ldMute').onclick = () => { S.set(false); S.ui(); reveal() };
+    if (S.pref() && S.SND.allowed()) { S.SND.start(); S.ui() }
+    reveal();
   });
 }
 
