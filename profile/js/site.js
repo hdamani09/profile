@@ -77,9 +77,10 @@ function splitWords() {
 function renderJourney() {
   $('#jTot').textContent = pad2(JOURNEY.length);
   $('#jText').innerHTML = JOURNEY.map((c, i) => `<article class="jt" data-i="${i}"><p class="jt__place">${c.place}</p><p class="jt__q">“${c.q}”</p><p class="jt__who">${c.who}<span>${c.sub}</span></p><div class="jt__badge"><b>${c.b}</b><small>${c.bs}</small></div></article>`).join('');
-  $('#jCards').innerHTML = JOURNEY.map((c, i) => c.cards.map(p => p.img
-    ? `<div class="pc pc--photo" data-i="${i}" style="left:${p.x}%;top:${p.y}%;--r:${p.r}deg"><img src="assets/photos/${p.img}.jpg?v=2" alt="" loading="lazy"><div class="stamp">${p.stamp}</div><div class="pc__cap"><h4>${p.city}</h4></div></div>`
-    : `<div class="pc" data-i="${i}" style="left:${p.x}%;top:${p.y}%;background:${p.col};--r:${p.r}deg"><div class="stamp">${p.stamp}</div><h4>${p.city}</h4><p>${p.meta}</p><svg class="ic" viewBox="0 0 100 70" fill="none" stroke="#1b1820" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[p.ic]}"/></svg></div>`).join('')).join('');
+  const MPOS = [[4, 12], [54, 14], [3, 81]];
+  $('#jCards').innerHTML = JOURNEY.map((c, i) => c.cards.map((p, k) => p.img
+    ? `<div class="pc pc--photo" data-i="${i}" style="--x:${p.x}%;--y:${p.y}%;--mx:${MPOS[k][0]}%;--my:${MPOS[k][1]}%;--r:${p.r}deg"><img src="assets/photos/${p.img}.jpg?v=2" alt="" loading="lazy"><div class="stamp">${p.stamp}</div><div class="pc__cap"><h4>${p.city}</h4></div></div>`
+    : `<div class="pc" data-i="${i}" style="--x:${p.x}%;--y:${p.y}%;--mx:${MPOS[k][0]}%;--my:${MPOS[k][1]}%;background:${p.col};--r:${p.r}deg"><div class="stamp">${p.stamp}</div><h4>${p.city}</h4><p>${p.meta}</p><svg class="ic" viewBox="0 0 100 70" fill="none" stroke="#1b1820" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[p.ic]}"/></svg></div>`).join('')).join('');
   $('#jDots').innerHTML = JOURNEY.map(() => '<i></i>').join('');
 }
 
@@ -118,7 +119,9 @@ function renderStack() {
 /* one connected honeycomb: each section is a block of columns on a shared lattice; gaps are filled with tinted blanks */
 function layoutHex() {
   const grid = $('#hexgrid'), HEX = window.__HEX; if (!grid || !HEX) return;
-  const Wc = grid.clientWidth, w = clamp(Wc / 17, 54, 88), g = 6, h = w * 1.1547, dx = w + g, dy = h * .75 + g;
+  const Wc = grid.clientWidth;
+  if (Wc < 720) return layoutHexBands(grid, HEX, Wc);
+  const w = clamp(Wc / 17, 54, 88), g = 6, h = w * 1.1547, dx = w + g, dy = h * .75 + g;
   let rows = 3; for (; rows < 14; rows++) { const cols = HEX.reduce((t, s) => t + Math.ceil(s.t.length / rows), 0); if (cols * dx + dx / 2 <= Wc) break }
   let col0 = 0, html = '', labels = '';
   HEX.forEach((sec, si) => {
@@ -138,6 +141,27 @@ function layoutHex() {
   inner.addEventListener('pointerover', e => { const el = e.target.closest('[data-s]'); if (!el) return; inner.dataset.focus = el.dataset.s;
     inner.querySelectorAll('[data-s]').forEach(n => n.classList.toggle('in', n.dataset.s === el.dataset.s)) });
   inner.addEventListener('pointerleave', () => { delete inner.dataset.focus });
+}
+
+// narrow screens: one connected lattice, each section fills whole rows (a colour band); names shown as a legend
+function layoutHexBands(grid, HEX, Wc) {
+  const C = Wc < 420 ? 6 : 8, g = 5, w = (Wc - g * C) / (C + .5), h = w * 1.1547, dx = w + g, dy = h * .75 + g;
+  let row0 = 0, html = '';
+  HEX.forEach((sec, si) => {
+    const rows = Math.ceil(sec.t.length / C);
+    for (let k = 0; k < rows * C; k++) {
+      const r = row0 + Math.floor(k / C), c = k % C, x = c * dx + (r % 2) * dx / 2, y = r * dy, it = sec.t[k];
+      html += it ? `<div class="hx" data-s="${si}" style="--c:${sec.c};left:${x}px;top:${y}px" tabindex="0"><div class="hx__b"><div class="hx__i">${it[1] ? `<img src="assets/logos/${it[1]}.svg" alt="" loading="lazy">` : `<b>${it[2]}</b>`}</div></div><span class="hx__t">${it[0]}</span></div>`
+                 : `<div class="hx hx--fill" data-s="${si}" style="--c:${sec.c};left:${x}px;top:${y}px"><div class="hx__b"><div class="hx__i"></div></div></div>`;
+    }
+    row0 += rows;
+  });
+  const legend = HEX.map((s, si) => `<span class="hl hl--leg" data-s="${si}" style="--c:${s.c}"><i></i>${s.n}<small>${s.t.length}</small></span>`).join('');
+  grid.innerHTML = `<div class="hex__legend">${legend}</div><div class="hexgrid__in" style="width:${C * dx + dx / 2 - g}px;height:${(row0 - 1) * dy + h}px;--w:${w}px">${html}</div>`;
+  const inner = grid.querySelector('.hexgrid__in');
+  grid.addEventListener('pointerover', e => { const el = e.target.closest('[data-s]'); if (!el) return; inner.dataset.focus = el.dataset.s;
+    grid.querySelectorAll('[data-s]').forEach(n => n.classList.toggle('in', n.dataset.s === el.dataset.s)) });
+  grid.addEventListener('pointerleave', () => { delete inner.dataset.focus; grid.querySelectorAll('.in').forEach(n => n.classList.remove('in')) });
 }
 
 /* skyline illustration: the cities of the journey, left to right */
@@ -255,7 +279,7 @@ function wireDelivery() {
 
 /* ------------------------------------------------------------------ motion */
 function motion() {
-  gsap.registerPlugin(ScrollTrigger);
+  gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
   if (!REDUCED) {
     lenis = new Lenis({ lerp: .1, wheelMultiplier: 1 }); window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
@@ -270,23 +294,28 @@ function motion() {
   // intro entrance
 
   const mm = gsap.matchMedia();
-  mm.add('(min-width: 1001px)', () => {
+  // hero sequence runs on every screen size (desktop and phones)
+  mm.add('(min-width: 0px)', () => {
     // hero: the full-bleed photo closes into a circle, scans into the AI twin, marquee rows slide behind it
     const fr = $('#frame'), shade = $('.hero__shade'), rings = $$('.hero__ring');
     // signature: each pen stroke draws in turn, timed by its length
     const sigP = $$('#sig path'), lens = sigP.map(p => p.getTotalLength()), Ltot = lens.reduce((a, b) => a + b, 0);
     sigP.forEach((p, i) => { p.style.strokeDasharray = `${lens[i]} ${lens[i] + 10}`; p.style.strokeDashoffset = lens[i] });
     const drawSig = k => { let acc = 0; const at = k * Ltot; sigP.forEach((p, i) => { const f = clamp((at - acc) / lens[i], 0, 1); p.style.strokeDashoffset = lens[i] * (1 - f); p.style.visibility = f > 0 ? 'visible' : 'hidden'; acc += lens[i] }) };
+    // phones (portrait) get a bigger circle than desktop
+    const PORT = innerWidth <= 1000 && innerHeight > innerWidth, CR = PORT ? .42 : .31, CY = PORT ? .42 : .5; TW?.set({ cr: CR, cy: CY });
+    $('.hero__sig').style.top = (CY * 100 + 2) + '%'; $('.rows').style.top = CY * 100 + '%';
+    rings.forEach(r => { r.style.width = (2 * Math.min(innerWidth, innerHeight) * CR + (r.classList.contains('hero__ring--dash') ? 110 : 28)) + 'px'; r.style.top = CY * 100 + '%' });
     const heroUpd = p => {
-      const a = clamp(p / .55, 0, 1), e = a * a * (3 - 2 * a), big = Math.max(innerWidth, innerHeight) * 1.25, small = Math.min(innerWidth, innerHeight) * .31;
+      const a = clamp(p / .55, 0, 1), e = a * a * (3 - 2 * a), big = Math.max(innerWidth, innerHeight) * 1.25, small = Math.min(innerWidth, innerHeight) * CR;
       const b = clamp((p - .8) / .2, 0, 1), sc = 1 - b * .1;
-      fr.style.clipPath = `circle(${(big + (small - big) * e).toFixed(1)}px at 50% 50%)`; fr.style.transform = `scale(${sc})`;
+      fr.style.clipPath = `circle(${(big + (small - big) * e).toFixed(1)}px at 50% ${CY * 100}%)`; fr.style.transform = `scale(${sc})`;
       shade.style.opacity = 1 - clamp(a * 1.7, 0, 1);
       TW?.set({ a: e, scan: clamp((p - .38) / .4, 0, 1) });
       rings.forEach(r => { r.style.opacity = clamp((a - .85) / .15, 0, 1); r.style.transform = `translate(-50%,-50%) scale(${sc})` });
       drawSig(clamp((p - .6) / .32, 0, 1));
     };
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=170%', pin: true, scrub: .6, refreshPriority: 3, onUpdate: s => heroUpd(s.progress), onRefresh: s => heroUpd(s.progress) } });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=170%', pin: true, scrub: .6, anticipatePin: 1, refreshPriority: 3, onUpdate: s => heroUpd(s.progress), onRefresh: s => heroUpd(s.progress) } });
     tl.to('.hero__intro', { y: -80, opacity: 0, duration: .25, ease: 'none' }, 0)
       .to('.hero__badges, .hero__scroll', { opacity: 0, duration: .12 }, 0)
       .to('.rows', { opacity: 1, duration: .2 }, .3)
@@ -294,6 +323,8 @@ function motion() {
       .fromTo('.row--sans span', { xPercent: -30 }, { xPercent: 0, duration: 1, ease: 'none' }, 0);
     heroUpd(0);
 
+  });
+  mm.add('(min-width: 1001px)', () => {
     // work reel: vertical scroll drives the track sideways
     const track = $('#reel'), cards = $$('.rc'), dist = () => track.scrollWidth - innerWidth;
     const reel = $('.reel'); let lastBg = '';

@@ -57,9 +57,9 @@ export function twin(cv, url, o = {}) {
     // cover-fit, zooming toward the face as the frame closes into a circle
     let sx = 1, sy = 1; if (A > st.imgA) sy = st.imgA / A; else sx = A / st.imgA;
     // end zoom: the final circle (radius 31vmin) shows about half the photo's width - head and shoulders
-    const zEnd = (.62 * Math.min(W, H) / W) * sx / .5;
+    const zEnd = (2 * (st.cr || .31) * Math.min(W, H) / W) * sx / (portrait ? .4 : .5);
     const z = lerp(portrait ? 1 : .8, zEnd, a); sx /= z; sy /= z;
-    const P = portrait ? [.5, lerp(.3, .45, a)] : [lerp(.62, .5, a), lerp(.42, .45, a)];
+    const P = portrait ? [.5, lerp(.3, (st.cy || .45) - .01, a)] : [lerp(.62, .5, a), lerp(.42, .45, a)];
     const ox = cl(F[0] - P[0] * sx, Math.min(0, 1 - sx), Math.max(0, 1 - sx)), oy = cl(F[1] - P[1] * sy, Math.min(0, 1 - sy), Math.max(0, 1 - sy));
     // lens: follows the pointer at 19% of the short side; otherwise drifts at 15% (as on the reference); closes as the frame shrinks
     const vmin = Math.min(innerWidth, innerHeight);
