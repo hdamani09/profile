@@ -458,3 +458,35 @@ html,body{overflow-x:hidden}
 
 /* phone honeycomb: text labels */
 .hx__i b.hx__txt{font:800 calc(var(--w) * .19)/1.02 var(--sans);font-stretch:75%;letter-spacing:.01em;text-align:center;color:var(--c);padding:0 12%;word-break:normal;overflow-wrap:anywhere}
+
+/* chapter background scenes */
+.journey__bg{position:absolute;inset:0;pointer-events:none}
+.jbg{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;isolation:isolate;z-index:0}
+.jbg__imgs{position:absolute;inset:0;isolation:isolate}
+.jbg picture{display:contents}
+.jbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:transform,opacity;transform-origin:50% 50%}
+.jbg__stripe{position:absolute;z-index:52;left:0;right:0;bottom:0;display:flex;flex-direction:column}
+.jbg__stripe i{display:block;height:3px}
+.jbg__stripe i:nth-child(1){background:#5bb5ec}.jbg__stripe i:nth-child(2){background:#22398c}.jbg__stripe i:nth-child(3){background:#e8312c}
+.jbg__credit{position:absolute;z-index:52;right:var(--pad);bottom:14px;margin:0;max-width:300px;text-align:right;font:600 8px/1.35 var(--sans);letter-spacing:.06em;color:#fff;opacity:.4}
+.jbg__shade{position:absolute;inset:0;z-index:50}
+/* line drawings: sit on the chapter colour and grid, faded, with a calm pool behind the text */
+.jbg--stencil .jbg__imgs{opacity:.55}
+.jbg--contain img{object-fit:contain;padding:9vh 4vw 6vh;box-sizing:border-box}
+.jbg--stencil .jbg__shade{background:radial-gradient(ellipse 36% 32% at 50% 47%,color-mix(in srgb,var(--shc) 94%,transparent),color-mix(in srgb,var(--shc) 62%,transparent) 70%,transparent)}
+/* photo */
+.jbg--photo{background:#05070d}
+.jbg--photo .jbg__shade{background:radial-gradient(ellipse 52% 48% at 50% 50%,rgba(8,12,22,.82),rgba(8,12,22,.5) 68%,rgba(8,12,22,.25)),linear-gradient(180deg,rgba(8,12,22,.75),rgba(8,12,22,0) 26%,rgba(8,12,22,0) 70%,rgba(8,12,22,.85))}
+@media (max-width:720px){
+  .jbg__credit{left:auto;right:14px;max-width:46%;bottom:12px;font-size:6.5px}
+  .jbg__credit--d{display:none}
+  .jbg--stencil .jbg__imgs{opacity:.45}
+  .jbg--contain img{object-fit:contain;padding:0;object-position:50% 72%}
+  .jbg--stencil .jbg__shade{background:radial-gradient(ellipse 72% 30% at 50% 42%,color-mix(in srgb,var(--shc) 94%,transparent),color-mix(in srgb,var(--shc) 50%,transparent) 70%,transparent)}
+}
+.jbg--stencil .jbg__imgs{transform:translate(var(--tx,0%),var(--ty,0%));-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+@media (max-width:720px){.jbg--stencil .jbg__imgs{transform:none;-webkit-mask-image:none;mask-image:none}}
+@media (max-width:720px){.jbg--stencil:not(.jbg--contain) img{object-position:var(--mpos,50% 50%)}}
+@media (max-width:720px){.jbg--mcontain img{object-fit:contain}.jbg--stencil.jbg--mcontain img{object-position:var(--mpos,50% 50%)}}
+.jbg--contain img{object-position:var(--pos,50% 50%)}
+@media (max-width:720px){.jbg--stencil .jbg__imgs{transform:translateY(var(--mty,0%))}}

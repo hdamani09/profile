@@ -43,21 +43,32 @@ const IC = {
 const PC = (city, meta, stamp, ic, col, x, y, r, img) => ({ city, meta, stamp, ic, col, x, y, r, img });
 const JOURNEY = [
   { place: 'Varanasi <span>·</span> 2014', q: 'It started in the world’s oldest living city: Army Public School, <em>CBSE science</em>, and a 12th grade result that opened the next door.', who: 'Army Public School', sub: 'Class XII · Physics, Chemistry, Maths', b: '85.4%', bs: 'Board exams', bg: '#14121a',
+    scene: { img: 'aps-stencil', fit: 'contain', ty: -9, mfit: 'contain', mpos: '50% 100%', mty: 15, stripe: ['#f4c27a', '#ff5533'] },
     cards: [PC('Varanasi', 'India', 'VNS<br>2014', 'temple', '#f4c27a', 8, 20, -8), PC('Class of 2014', 'Army Public School', 'XII<br>CBSE', 'school', '#efe3cf', 74, 60, 6)] },
   { place: 'Bengaluru <span>·</span> 2014–2018', q: 'Moved south for a Bachelor of Engineering in <em>Computer Science</em> at JSSATE, and stayed in the city for the next seven years.', who: 'JSSATE Bengaluru', sub: 'B.E. Computer Science', b: '76.86%', bs: 'First class, distinction', bg: '#221e29',
+    scene: { img: 'jss-stencil', mpos: '30% 50%', stripe: ['#a8d5b5', '#ff5533'] },
     cards: [PC('Bengaluru', 'India', 'BLR<br>2014', 'dome', '#a8d5b5', 72, 16, 7), PC('JSSATE', 'Computer Science', 'B.E.<br>2018', 'cap', '#efe3cf', 10, 58, -6)] },
-  { place: 'Accenture <span>·</span> 2018–2021', q: 'Three years on Bristol Myers Squibb’s enterprise data lake: <em>configurable Spark services</em> that let other teams build pipelines without writing code.', who: 'Senior Data Engineer', sub: 'Associate → Analyst → Senior Analyst', b: '140+', bs: 'Tenant teams', bg: '#bfb5a7', light: true,
+  { place: 'Accenture <span>·</span> 2018–2021', q: 'Three years on Bristol Myers Squibb’s enterprise data lake: <em>configurable Spark services</em> that let other teams build pipelines without writing code.', who: 'Senior Data Engineer', sub: 'Associate → Analyst → Senior Analyst', b: '140+', bs: 'Tenant teams', bg: '#1d1426',
+    scene: { img: 'bms-stencil', mpos: '4% 50%', stripe: ['#be2bbb', '#7a1fa2', '#ff5533'] },
     cards: [PC('Data lake', 'Scala · Spark · AWS Glue', '7+<br>modules', 'db', '#f2ede4', 9, 18, -7), PC('Bengaluru', 'Accenture · 3 years', 'BLR<br>2018', 'tower', '#d9e6f2', 75, 58, 8)] },
-  { place: 'BCG <span>·</span> Axis Bank <span>·</span> 2021', q: 'Joined Boston Consulting Group as a Data Engineer during COVID, building Axis Bank’s feature store <em>from home in Varanasi</em>, then on-site in Mumbai.', who: 'Data Engineer · BCG', sub: 'Varanasi · Mumbai', b: '2,000+', bs: 'Features built', bg: '#ebe4d8', light: true,
-    cards: [PC('Varanasi', 'Remote · COVID', 'WFH<br>2021', 'home', '#f4c27a', 7, 56, -5), PC('Mumbai', 'India', 'BOM<br>2022', 'sealink', '#f7a58b', 74, 16, 6)] },
+  { place: 'BCG <span>·</span> Axis Bank <span>·</span> 2021', q: 'Joined Boston Consulting Group as a Data Engineer during COVID, building Axis Bank’s feature store <em>from home in Varanasi</em>, then on-site in Mumbai.', who: 'Data Engineer · BCG', sub: 'Varanasi · Mumbai', b: '2,000+', bs: 'Features built', bg: '#24121b',
+    scene: { img: 'axis-stencil', mpos: '28% 50%', stripe: ['#ae275f', '#97144d', '#f2ede4'] },
+    cards: [PC('Varanasi', 'Remote · COVID', 'WFH<br>2021', 'home', '#f4c27a', 7, 16, -5), PC('Mumbai', 'India', 'BOM<br>2022', 'sealink', '#f7a58b', 74, 58, 6)] },
   { place: 'BMW <span>·</span> 2022–2023', q: 'Led a hybrid team on a <em>global stock initiative</em> across Munich, Porto and Prague.', who: 'Lead engineer · BMW', sub: 'Munich · Porto · Prague', b: '20+', bs: 'Countries', bg: '#13203a',
+    scene: { img: 'bmw-m4-wide', stripe: ['#5bb5ec', '#22398c', '#e8312c'], fit: 'contain', mimg: 'bmw-m4-stencil' },
     cards: [PC('München', '', 'MUC<br>2022', 'frauen', '#a9c4e8', 5, 14, -7, 'munich'), PC('Porto', '', 'OPO<br>2023', 'bridge', '#f2d38a', 76, 16, 7, 'porto'), PC('Praha', '', 'PRG<br>2023', 'spires', '#e8c1a0', 9, 58, -4, 'prague')] },
-  { place: 'Lumen <span>·</span> IDFC First <span>·</span> 2023–2024', q: 'Architected a GenAI platform on Azure for a US telecom, then led data engineering on-site in Mumbai, <em>analysing 150,000 calls a month</em> with LLMs.', who: 'Senior Data Engineer · Solution Architect', sub: 'Bengaluru · Mumbai', b: '150k+', bs: 'Calls a month', bg: '#2a1a16',
-    cards: [PC('US team', 'Lumen · Azure · GenAI', 'USA<br>2023', 'globe', '#c8d4ff', 8, 18, -6), PC('Mumbai, BKC', 'IDFC First Bank', 'BOM<br>2024', 'sealink', '#f7a58b', 74, 58, 6)] },
-  { place: 'Marks &amp; Spencer <span>·</span> 2025', q: 'Promoted to <em>Data Engineering Manager</em>, then flew to London to shape the roadmap for a loyalty programme of 20 million customers.', who: 'DE Manager / Project Lead', sub: 'London · Bengaluru', b: '20M', bs: 'Customers', bg: '#e6dfd2', light: true,
-    cards: [PC('London', 'UK', 'LHR<br>2025', 'bigben', '#e7a9a1', 72, 14, 7), PC('Bengaluru', 'Hybrid', 'BLR<br>2025', 'dome', '#a8d5b5', 9, 60, -7)] },
+  { place: 'Lumen <span>·</span> 2023', q: 'Architected a <em>GenAI platform on Azure</em> for a US telecom, built to cut B2B churn with personalised outreach.', who: 'Solution Architect · Product Lead', sub: 'Bengaluru · US team', b: 'Azure', bs: 'Built end to end', bg: '#0f2b2a',
+    scene: { img: 'lumen-stencil', tx: 17, mpos: '66% 50%', stripe: ['#38c6f4', '#0075c9', '#f2ede4'] },
+    cards: [PC('US team', 'Lumen · Azure · GenAI', 'USA<br>2023', 'globe', '#c8d4ff', 8, 18, -6), PC('Bengaluru', 'Hybrid', 'BLR<br>2023', 'dome', '#a8d5b5', 74, 58, 6)] },
+  { place: 'IDFC First Bank <span>·</span> 2024', q: 'Led data engineering on-site in Mumbai, <em>analysing 150,000 calls a month</em> with LLMs.', who: 'Data Engineering Lead · IDFC First Bank', sub: 'Mumbai, BKC · on-site', b: '150k+', bs: 'Calls a month', bg: '#2a1a16',
+    scene: { img: 'idfc-stencil', tx: -17, mpos: '40% 50%', stripe: ['#e04a4f', '#9c1d26', '#f2ede4'] },
+    cards: [PC('Mumbai, BKC', 'IDFC First Bank', 'BOM<br>2024', 'sealink', '#f7a58b', 8, 18, -6), PC('Call analytics', 'Airflow · LLMs · AWS', 'LLM<br>2024', 'db', '#efe3cf', 74, 58, 6)] },
+  { place: 'Marks &amp; Spencer <span>·</span> 2025', q: 'Promoted to <em>Data Engineering Manager</em>, then flew to London to shape the roadmap for a loyalty programme of 20 million customers.', who: 'DE Manager / Project Lead', sub: 'London · Bengaluru', b: '20M', bs: 'Customers', bg: '#14201a',
+    scene: { img: 'ms-stencil', ty: -23, mfit: 'contain', mpos: '50% 88%', stripe: ['#9fd3a3', '#0a7e3e', '#f2ede4'] },
+    cards: [PC('London', 'UK', 'LHR<br>2025', 'bigben', '#e7a9a1', 74, 58, 7), PC('Bengaluru', 'Hybrid', 'BLR<br>2025', 'dome', '#a8d5b5', 9, 60, -7)] },
   { place: 'InvestingChannel <span>·</span> Now', q: 'Today I oversee <em>Data and AI Engineering</em> at InvestingChannel, working remotely with teams across India and the US.', who: 'Data &amp; AI Engineering', sub: 'Remote · since May 2025', b: 'Now', bs: 'Since May 2025', bg: '#14121a',
-    cards: [PC('Remote', 'India ⇄ United States', 'IN·US<br>2025', 'laptop', '#e3d6f5', 9, 20, -6), PC('Everywhere', 'Data &amp; AI', 'NOW', 'globe', '#f4c27a', 75, 60, 6)] },
+    scene: { img: 'ic-stencil', fit: 'contain', pos: '50% 94%', mfit: 'contain', mpos: '50% 90%', stripe: ['#e3d6f5', '#ff5533'] },
+    cards: [PC('Remote', 'India ⇄ United States', 'IN·US<br>2025', 'laptop', '#e3d6f5', 9, 16, -6), PC('Everywhere', 'Data &amp; AI', 'NOW', 'globe', '#f4c27a', 75, 14, 6)] },
 ];
 
 /* ------------------------------------------------------------------ render */
@@ -82,6 +93,30 @@ function renderJourney() {
     ? `<div class="pc pc--photo" data-i="${i}" style="--x:${p.x}%;--y:${p.y}%;--mx:${MPOS[k][0]}%;--my:${MPOS[k][1]}%;--r:${p.r}deg"><img src="assets/photos/${p.img}.jpg?v=2" alt="" loading="lazy"><div class="stamp">${p.stamp}</div><div class="pc__cap"><h4>${p.city}</h4></div></div>`
     : `<div class="pc" data-i="${i}" style="--x:${p.x}%;--y:${p.y}%;--mx:${MPOS[k][0]}%;--my:${MPOS[k][1]}%;background:${p.col};--r:${p.r}deg"><div class="stamp">${p.stamp}</div><h4>${p.city}</h4><p>${p.meta}</p><svg class="ic" viewBox="0 0 100 70" fill="none" stroke="#1b1820" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[p.ic]}"/></svg></div>`).join('')).join('');
   $('#jDots').innerHTML = JOURNEY.map(() => '<i></i>').join('');
+  const src = (n, photo) => `assets/bg/${n}.${photo ? 'jpg' : 'webp'}?v=5`;
+  $('#jBg').innerHTML = JOURNEY.map((c, i) => { const S = c.scene; if (!S) return '';
+    return `<div class="jbg ${S.photo ? 'jbg--photo' : 'jbg--stencil'}${S.fit === 'contain' ? ' jbg--contain' : ''}${S.mfit === 'contain' ? ' jbg--mcontain' : ''}" data-i="${i}" style="--shc:${c.bg};--tx:${S.tx || 0}%;--ty:${S.ty || 0}%;--mty:${S.mty || 0}%;--mpos:${S.mpos || '50% 50%'};--pos:${S.pos || '50% 50%'}">`
+      + `<div class="jbg__imgs"><picture>${S.mimg ? `<source media="(max-width: 720px)" srcset="${src(S.mimg)}">` : ''}<img src="${src(S.img, S.photo)}" alt="" decoding="async"></picture></div>`
+      + `<div class="jbg__shade"></div><div class="jbg__stripe">${(S.stripe || []).map(col => `<i style="background:${col}"></i>`).join('')}</div>`
+      + (S.credit ? `<p class="jbg__credit${S.creditD ? ' jbg__credit--d' : ''}">${S.credit}</p>` : '') + '</div>' }).join('');
+}
+
+/* chapter background scene: the drawing fades in and slowly pans out, then holds still */
+const SCENES = new Map();
+function sceneOn(i) {
+  const g = document.querySelector(`.jbg[data-i="${i}"]`); if (!g) return;
+  const im = g.querySelector('img'), photo = g.classList.contains('jbg--photo');
+  SCENES.get(i)?.kill();
+  gsap.set(g, { visibility: 'visible' });
+  const tl = gsap.timeline()
+    .fromTo(g, { opacity: 0 }, { opacity: 1, duration: .8, ease: 'power2.out' }, 0)
+    .fromTo(im, { opacity: 1, scale: photo ? 1.24 : 1.14 }, { scale: photo ? 1.06 : 1, duration: 3.8, ease: 'power3.out' }, 0);
+  SCENES.set(i, tl);
+}
+function sceneOff(i) {
+  const g = document.querySelector(`.jbg[data-i="${i}"]`); if (!g) return;
+  const tl = SCENES.get(i);
+  gsap.to(g, { opacity: 0, duration: .45, ease: 'power2.in', overwrite: true, onComplete: () => { tl?.kill(); SCENES.delete(i); gsap.set(g, { visibility: 'hidden' }) } });
 }
 
 function renderEvents() {
@@ -385,6 +420,7 @@ function motion() {
       if (mine) gsap.fromTo(p, { opacity: 0, scale: .8, rotation: r - 12, yPercent: 30 }, { opacity: 1, scale: 1, rotation: r, yPercent: 0, duration: .8, delay: .1 + Math.random() * .15, ease: 'back.out(1.4)', overwrite: true });
       else if (+p.dataset.i === prev) gsap.to(p, { opacity: 0, scale: .9, yPercent: i > prev ? -40 : 40, duration: .4, ease: 'power2.in', overwrite: true });
     });
+    if (prev >= 0) sceneOff(prev); sceneOn(i);
     dots.forEach((d, k) => d.classList.toggle('on', k === i));
     $('#jNum').textContent = pad2(i + 1); navTheme();
   };
