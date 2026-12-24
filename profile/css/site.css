@@ -401,8 +401,9 @@ section,footer{position:relative}
 
 /* expertise belt (replaces the ring) */
 .belt{position:relative;margin:5vh calc(var(--pad) * -1 - 5vw) 10vh;transform:rotate(-2.5deg);background:var(--ink);color:var(--cream);padding:16px 0;overflow:hidden;box-shadow:0 20px 50px -30px rgba(20,18,26,.6)}
-.belt__row{display:flex;width:max-content;animation:belt 60s linear infinite}
-.belt__row>div{display:flex;align-items:center;gap:22px;padding-right:22px}
+.belt__row{position:relative;overflow:visible}
+.belt__seq{display:flex;align-items:center;gap:22px;padding-right:22px;width:max-content;white-space:nowrap;will-change:transform;backface-visibility:hidden}
+.belt__seq+.belt__seq{position:absolute;left:0;top:0}
 .belt .b-s{font:800 clamp(18px,1.8vw,26px)/1 var(--sans);font-stretch:78%;text-transform:uppercase;white-space:nowrap}
 .belt .b-f{font:italic 400 clamp(18px,1.8vw,26px)/1 var(--serif);color:var(--acc2);white-space:nowrap}
 .belt b{color:var(--acc);font-size:12px}
@@ -443,3 +444,14 @@ html,body{overflow-x:hidden}
 .hl--leg{position:static}
 @media (max-width:720px){.hex__hint{margin-bottom:24px}.hx__t{font-size:8.5px}}
 @media (max-width:1000px){.journey__count{top:calc(var(--nav) - 2px)}}
+
+@media (max-width:720px){.belt{padding:12px 0}.belt .b-s,.belt .b-f{font-size:16px}.belt__seq{gap:16px;padding-right:16px}}
+/* touch screens: keep the honeycomb steady (no fading, no lift while scrolling) */
+@media (hover:none){
+  .hexgrid__in[data-focus] .hx:not(.in),.hexgrid__in[data-focus] .hl:not(.in){opacity:1;filter:none}
+  .hx,.hx__b,.hx__i,.hx__i img{transition:none}
+  .hx:not(.hx--fill):hover{transform:none}
+  .hx:not(.hx--fill):active{transform:scale(1.15);z-index:5}
+  .hx:hover .hx__t{opacity:0}
+  .hx:active .hx__t,.hx:focus .hx__t{opacity:1;transform:translate(-50%,6px)}
+}

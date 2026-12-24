@@ -112,7 +112,7 @@ function renderStack() {
   ];
   window.__HEX = HEX;
   const belt = [...CONS[0].s, ...CONS[7].s.map(x => x + ' industry')].map((x, i) => `<span class="${i % 2 ? 'b-f' : 'b-s'}">${x}</span><b>✦</b>`).join('');
-  $('#belt').innerHTML = `<div>${belt}</div><div>${belt}</div>`;
+  $('#belt').innerHTML = `<div class="belt__seq">${belt}</div><div class="belt__seq">${belt}</div>`;
 }
 
 
@@ -138,6 +138,7 @@ function layoutHex() {
   const totalW = col0 * dx + dx / 2 - g, totalH = (rows - 1) * dy + h;
   grid.innerHTML = `<div class="hexgrid__in" style="width:${totalW}px;height:${totalH}px;--w:${w}px">${html}${labels}</div>`;
   const inner = grid.firstChild;
+  if (matchMedia('(hover: none)').matches) return;
   inner.addEventListener('pointerover', e => { const el = e.target.closest('[data-s]'); if (!el) return; inner.dataset.focus = el.dataset.s;
     inner.querySelectorAll('[data-s]').forEach(n => n.classList.toggle('in', n.dataset.s === el.dataset.s)) });
   inner.addEventListener('pointerleave', () => { delete inner.dataset.focus });
@@ -159,6 +160,7 @@ function layoutHexBands(grid, HEX, Wc) {
   const legend = HEX.map((s, si) => `<span class="hl hl--leg" data-s="${si}" style="--c:${s.c}"><i></i>${s.n}<small>${s.t.length}</small></span>`).join('');
   grid.innerHTML = `<div class="hex__legend">${legend}</div><div class="hexgrid__in" style="width:${C * dx + dx / 2 - g}px;height:${(row0 - 1) * dy + h}px;--w:${w}px">${html}</div>`;
   const inner = grid.querySelector('.hexgrid__in');
+  if (matchMedia('(hover: none)').matches) return;
   grid.addEventListener('pointerover', e => { const el = e.target.closest('[data-s]'); if (!el) return; inner.dataset.focus = el.dataset.s;
     grid.querySelectorAll('[data-s]').forEach(n => n.classList.toggle('in', n.dataset.s === el.dataset.s)) });
   grid.addEventListener('pointerleave', () => { delete inner.dataset.focus; grid.querySelectorAll('.in').forEach(n => n.classList.remove('in')) });
@@ -386,6 +388,10 @@ function motion() {
   ScrollTrigger.create({ trigger: J, start: 'top top', end: () => '+=' + innerHeight * N * .75, pin: true, refreshPriority: 2, onUpdate: s => go(Math.min(N - 1, Math.floor(s.progress * N * .9999))), onRefresh: s => go(Math.min(N - 1, Math.floor(s.progress * N * .9999))) });
   go(0);
 
+  const seqs = [...document.querySelectorAll('.belt__seq')]; let bOff = 0, bOn = false;
+  if (seqs.length) { new IntersectionObserver(e => bOn = e[0].isIntersecting).observe(document.querySelector('.belt'));
+    gsap.ticker.add((t, dt) => { if (!bOn) return; const w = seqs[0].offsetWidth; if (!w) return; bOff -= dt * .045; if (bOff <= -w) bOff += w;
+      seqs[0].style.transform = `translate3d(${bOff.toFixed(1)}px,0,0)`; seqs[1].style.transform = `translate3d(${(bOff + w).toFixed(1)}px,0,0)` }) }
   ScrollTrigger.addEventListener('refresh', navTheme);
   (lenis ? lenis.on.bind(lenis, 'scroll') : f => addEventListener('scroll', f, { passive: true }))(navTheme);
   navTheme();
@@ -450,5 +456,6 @@ function boot(S) {
 }
 
 splitWords(); renderJourney(); renderReel(); renderStack(); renderSkyline(); layoutHex(); addEventListener('resize', () => { clearTimeout(layoutHex._t); layoutHex._t = setTimeout(layoutHex, 200) });
+if (matchMedia('(hover: none)').matches) { const h = document.querySelector('.hex__hint'); if (h) h.textContent = 'Tap a tool to see its name' }
 wireDelivery(); chrome(); makeTwin(); motion(); flowCanvas(); boot(sound());
 window.__v4 = { openDelivery, JOURNEY };
