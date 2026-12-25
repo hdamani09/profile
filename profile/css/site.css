@@ -490,3 +490,22 @@ html,body{overflow-x:hidden}
 @media (max-width:720px){.jbg--mcontain img{object-fit:contain}.jbg--stencil.jbg--mcontain img{object-position:var(--mpos,50% 50%)}}
 .jbg--contain img{object-position:var(--pos,50% 50%)}
 @media (max-width:720px){.jbg--stencil .jbg__imgs{transform:translateY(var(--mty,0%))}}
+
+/* by-country view counter (footer) */
+.seen{position:relative;max-width:1320px;margin:12vh auto 0}
+.seen[hidden]{display:none}
+.seen__head{margin:0 0 26px;display:flex;flex-wrap:wrap;align-items:baseline;gap:.1em .32em;font-size:clamp(24px,3vw,46px);line-height:1}
+.seen__head .serif{font-style:italic;text-transform:none;font-size:1.25em;font-variant-numeric:tabular-nums}
+.seen__belt{position:relative;margin:0 calc(var(--pad) * -1 - 5vw);transform:rotate(1.6deg);background:var(--cream);color:var(--ink);padding:15px 0;overflow:hidden;box-shadow:0 22px 50px -28px rgba(0,0,0,.8),0 6px 0 var(--acc)}
+.seen__row{position:relative}
+.seen__seq{display:flex;align-items:center;gap:20px;padding-right:20px;width:max-content;white-space:nowrap;will-change:transform;backface-visibility:hidden}
+.seen__seq+.seen__seq{position:absolute;left:0;top:0}
+.seen__it{display:inline-flex;align-items:center;gap:10px}
+.seen__cc{font:800 11px/1 var(--sans);letter-spacing:.08em;padding:5px 6px 4px;border:1.5px solid currentColor;border-radius:5px}
+.seen__belt .b-s{font:800 clamp(17px,1.6vw,24px)/1 var(--sans);font-stretch:78%;text-transform:uppercase}
+.seen__belt .b-f{font:italic 400 clamp(17px,1.6vw,24px)/1 var(--serif);color:var(--acc);font-variant-numeric:tabular-nums}
+.seen__belt b{color:var(--acc);font-size:11px}
+.seen__it em{font:700 9px/1 var(--sans);font-style:normal;letter-spacing:.14em;text-transform:uppercase;background:var(--acc);color:#fff;padding:5px 7px 4px;border-radius:99px}
+.seen__it--you .seen__cc{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.seen+.foot__bar{margin-top:8vh}
+@media (max-width:720px){.seen{margin-top:9vh}.seen__head{font-size:24px;margin-bottom:20px}.seen__belt{padding:12px 0}.seen__belt .b-s,.seen__belt .b-f{font-size:16px}.seen__seq{gap:14px;padding-right:14px}}
